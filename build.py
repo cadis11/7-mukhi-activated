@@ -9,10 +9,15 @@ ENG = {3: 1500, 6: 1500, 7: 1500}          # energized bead only
 ENG_LOCKET = {3: 2500, 6: 2500, 7: 2500}   # energized bead in Panchadhatu Om locket
 LOCKET_ONLY = 1150                         # locket sold alone, no bead
 ACT_LOCKET_ADD = 1000                      # activated smaller-size bead + locket add-on (CONFIRM)
-GAURI = [("Standard", "NRS 18,000"), ("Above 36 mm", "NRS 35,000 – 40,000"), ("Above 40 mm", "NRS 50,000+")]
+GAURI = [("Standard (up to 36 mm)", "NRS 18,000"), ("Above 36 mm", "NRS 35,000 – 40,000"), ("Above 40 mm", "NRS 50,000+")]
 PENDANT_IMG = "assets/img/pendant.jpg"     # drop the pendant photo here and rebuild
 BUNDLE_ACT = {"3 + 7": 18000, "3 + 6 + 7": 26000}   # activated bundles - from live site
 PRICES_CONFIRMED = True                   # False = shows a "preview pricing" banner
+assert ENG_LOCKET[3] - ENG[3] == ACT_LOCKET_ADD, "locket add-on must be identical for energized and activated"
+LOCKET_LINE = f"The locket alone is NRS {LOCKET_ONLY:,}. Bought together with a bead, the locket adds NRS {ACT_LOCKET_ADD:,}."
+DISCLAIMER = "Descriptions reflect traditional belief, not promises or medical/financial advice."
+SAVE_37 = ACT[3] + ACT[7] - BUNDLE_ACT["3 + 7"]
+SAVE_367 = ACT[3] + ACT[6] + ACT[7] - BUNDLE_ACT["3 + 6 + 7"]
 
 WA = "9779823783486"
 IG = "https://www.instagram.com/rudr_akshya/"
@@ -28,8 +33,8 @@ def wa(msg):
 
 
 NAV = [("index.html", "Home"), ("collection.html", "Shop"), ("about.html", "Our Story"),
-       ("history.html", "Rudraksha"), ("authenticity.html", "Authenticity"),
-       ("learn.html", "Sacred Beads"), ("contact.html", "Contact")]
+       ("history.html", "History"), ("authenticity.html", "Authenticity"),
+       ("learn.html", "Learn"), ("contact.html", "Contact")]
 
 
 def head(title, desc, page, extra=""):
@@ -82,7 +87,7 @@ def foot(scripts=""):
     <a class="logo" href="index.html">RUDRA<span>KHCHYA</span></a>
     <div class="mantra">"Every bead is a prayer made solid."</div>
     <div class="foot-links">
-      <a href="collection.html">Shop</a><a href="gaurishankar.html">Gaurishankar</a><a href="about.html">Story</a><a href="history.html">Rudraksha</a><a href="authenticity.html">Authenticity</a><a href="learn.html">Learn</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="{IG}">Instagram</a>
+      <a href="collection.html">Shop</a><a href="gaurishankar.html">Gaurishankar</a><a href="about.html">Story</a><a href="history.html">History</a><a href="authenticity.html">Authenticity</a><a href="learn.html">Learn</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="{IG}">Instagram</a>
     </div>
     <div>© 2026 Rudrakhchya · rudrakshapasal.com · Nepal<br>
       <span style="font-size:.68rem;opacity:.7">Descriptions of benefits reflect traditional belief and are not medical or financial advice.</span></div>
@@ -156,7 +161,7 @@ def bead_card(k, kind="act", featured=False):
         ctl = f"""
         <div class="price-row">
           <div class="price">{nrs(ACT[k])}<small>Activated · Energized {nrs(ENG[k])}</small></div>
-          <a class="btn btn-fire" href="collection.html">Choose ✦</a>
+          <a class="btn btn-fire" href="collection.html#activated-{k}">Choose ✦</a>
         </div>"""
     else:
         if kind == "eng":
@@ -194,8 +199,9 @@ def bead_card(k, kind="act", featured=False):
           <summary>{b['legend_t']}</summary>
           <p>{b['legend']}</p>
         </details>"""
+    idattr = f' id="{"energized" if kind == "eng" else "activated"}-{k}"' if kind in ("eng", "act") else ""
     return f"""
-      <article class="{cls} reveal" data-tilt{attrs}>{body}
+      <article{idattr} class="{cls} reveal" data-tilt{attrs}>{body}
       </article>"""
 
 
@@ -245,19 +251,19 @@ FAQ_ITEMS = [
     ("Ordering &amp; delivery", [
         ("How do I order?", "Choose your bead on the Shop page and press Order. It opens WhatsApp with your choice already written. We confirm availability, and you confirm payment and delivery details with us before anything is sent."),
         ("Do you ship outside Nepal?", "Yes. Delivery within Nepal is free. For India and the rest of the world, message us your country and we confirm the shipping cost before you commit to anything."),
-        ("Which bead is right for me?", "Message us your questions or birth details and we will talk it through. The Sacred Beads page also explains what each mukhi is traditionally associated with."),
+        ("Which bead is right for me?", "Message us your questions or birth details and we will talk it through. The Learn page also explains what each mukhi is traditionally associated with."),
     ]),
     ("Energized vs activated", [
         ("What is the difference between energized and activated?", f"An energized bead is a genuine Nepal-sourced Rudraksha that has been energized and is ready to wear, from {nrs(min(ENG.values()))}. An activated bead goes through our Guru's full 54-day Vedic and Tantric consecration with 2 lakh chants and havan. It costs more because of the Guru's time, years of practice and dakshina."),
-        ("What is the locket option?", f"Your bead comes set in a Panchadhatu Om locket pendant that opens to hold it, so it is ready to wear. An energized bead in the locket is {nrs(min(ENG_LOCKET.values()))}. The activated price is the same for any size. Activated beads are usually 20 mm+, too large for the locket, so for the locket we activate a smaller bead (under 20 mm) at the same price, plus the locket. The locket alone, without a bead, is {nrs(LOCKET_ONLY)}."),
+        ("What is the locket option?", f"Your bead comes set in a Panchadhatu Om locket pendant that opens to hold it, so it is ready to wear. An energized bead in the locket is {nrs(min(ENG_LOCKET.values()))}. The activated price is the same for any size. Activated beads are usually 20 mm+, too large for the locket, so for the locket we activate a smaller bead (under 20 mm) at the same {nrs(min(ACT.values()))}, plus the locket: {nrs(min(ACT.values())+ACT_LOCKET_ADD)} in total. {LOCKET_LINE}"),
         ("What is Gaurishankar Rudraksha?", "Two beads joined naturally, traditionally seen as the union of Shiva (Shankar) and Parvati (Gauri). It is rare, so it is priced by size, from NRS 18,000."),
     ]),
     ("Authenticity", [
-        ("How do I know the bead is genuine?", "Activated and Gaurishankar beads come with a certificate matched to photographs of that exact bead. For any bead you can ask us for close-up photos or a video first. See the Authenticity page for how to inspect a bead yourself."),
-        ("Do you provide X-ray reports?", "X-ray reports are available for rare or high-value beads, such as large Gaurishankar, and on request. Ask us on WhatsApp."),
+        ("How do I know the bead is genuine?", "Every activated bead and every Gaurishankar bead comes with a certificate issued and signed by Rudrakhchya, describing that exact bead. For any bead you can ask us for close-up photos or a video first. See the Authenticity page for how to inspect a bead yourself."),
+        ("Do you provide X-ray reports?", "X-ray report available on request for higher-value beads, such as large Gaurishankar. Ask us on WhatsApp."),
     ]),
     ("Wearing &amp; care", [
-        ("How do I wear it?", "Traditionally the first wearing is on a Monday morning at sunrise, after a gentle cleansing, with the beeja mantra chanted 7 or 108 times. See the Sacred Beads page for the full steps."),
+        ("How do I wear it?", "Traditionally the first wearing is on a Monday morning at sunrise, after a gentle cleansing, with the beeja mantra chanted 7 or 108 times. See the Learn page for the full steps."),
         ("How do I care for the bead?", "Keep it away from harsh chemicals, perfume and soaking in water for long periods. Wipe it with a soft dry cloth, and a little natural oil now and then keeps the surface supple."),
     ]),
 ]
@@ -312,14 +318,15 @@ tiers = f"""
       <div class="tier featured reveal"><span class="badge">Guru-consecrated</span><h3>Activated</h3>
         <div class="from"><small>From</small>{nrs(min(ACT.values()))}</div>
         <p>The full 54-day Vedic &amp; Tantric consecration with 2 lakh chants and havan, priced for the Guru's time and practice.</p>
-        <ul><li>Certificate + consecration record</li><li>Guru's dakshina included</li><li>Free shipping within Nepal</li></ul>
+        <ul><li>Certificate signed by Rudrakhchya</li><li>Guru's dakshina included</li><li>Free shipping within Nepal</li></ul>
         <p class="mt1"><a href="collection.html#activated" style="color:var(--gold)">See activated beads →</a></p></div>
       <div class="tier reveal"><h3>Gaurishankar</h3>
         <div class="from"><small>From</small>{GAURI[0][1]}</div>
         <p>A rare natural joining of two beads, priced by size. Large beads are available on request.</p>
-        <ul><li>Standard {GAURI[0][1]}</li><li>Above 36 mm {GAURI[1][1]}</li><li>Above 40 mm {GAURI[2][1]}</li></ul>
+        <ul><li>{GAURI[0][0]} {GAURI[0][1]}</li><li>{GAURI[1][0]} {GAURI[1][1]}</li><li>{GAURI[2][0]} {GAURI[2][1]}</li></ul>
         <p class="mt1"><a href="gaurishankar.html" style="color:var(--gold)">About Gaurishankar →</a></p></div>
     </div>
+    <p class="center reveal" style="max-width:760px;margin:2rem auto 0;font-size:.95rem;color:var(--ash-dim)"><b style="color:var(--gold)">Panchadhatu Om locket.</b> {LOCKET_LINE} An energized bead in the locket is {nrs(min(ENG_LOCKET.values()))}. An activated bead is usually 20 mm+, too large for the locket, so for the locket we activate a smaller bead (under 20 mm): {nrs(min(ACT.values()))} + {nrs(ACT_LOCKET_ADD)} = <b style="color:var(--gold)">{nrs(min(ACT.values())+ACT_LOCKET_ADD)}</b> in total.</p>
   </div>
 </section>"""
 
@@ -332,7 +339,7 @@ home += f"""
     <div class="hero-copy">
       <span class="eyebrow">Nepal Sourced · Guru Consecrated</span>
       <h1>Sacred beads, <em>sourced</em> in Nepal &amp; consecrated by ritual.</h1>
-      <p class="lead">3 Mukhi, 6 Mukhi and 7 Mukhi Rudraksha, and the rare Gaurishankar — hand-selected in Nepal. Choose a simply energized bead, or one fully consecrated by our Guru through 2 lakh mantra chants, havan and 54 days of Vedic &amp; Tantric ceremony.</p>
+      <p class="lead">3 Mukhi, 6 Mukhi and 7 Mukhi Rudraksha, and the rare Gaurishankar — hand-selected in Nepal. Choose a simple energized bead, or one fully consecrated by our Guru through 2 lakh mantra chants, havan and 54 days of Vedic &amp; Tantric ceremony.</p>
       <div class="hero-ctas">
         <a class="btn btn-fire" href="collection.html">View Collection ✦</a>
         <a class="btn btn-ghost" href="{wa('Namaste, I am interested in a Rudraksha.')}">Ask on WhatsApp</a>
@@ -364,9 +371,9 @@ home += f"""
     <h2 class="reveal">Sourced. Documented. <em>Consecrated.</em></h2>
     <div class="pillars">
       <div class="pillar reveal"><span class="glyph">🏔️</span><h3>Nepal Sourcing</h3><p>Beads come directly from Nepal, hand-examined for genuine mukhi formation before anything else happens.</p></div>
-      <div class="pillar reveal"><span class="glyph">📜</span><h3>Proof for Rare Beads</h3><p>Activated and Gaurishankar beads come with a certificate matched to photographs of that exact bead. Ask for photos of any bead first.</p></div>
+      <div class="pillar reveal"><span class="glyph">📜</span><h3>Proof for Rare Beads</h3><p>Every activated and Gaurishankar bead comes with a certificate issued and signed by Rudrakhchya. X-ray report available on request for higher-value beads. Ask for photos of any bead first.</p></div>
       <div class="pillar reveal"><span class="glyph">🔱</span><h3>Vedic &amp; Tantric Ritual</h3><p>Activated beads receive prana pratishtha, havan, 2 lakh japa and Tantric invocation from our Guru over 54 days.</p></div>
-      <div class="pillar reveal"><span class="glyph">🌺</span><h3>Your Choice</h3><p>Energized from NRS 1,500, fully activated, or set in a Panchadhatu locket (locket alone NRS 1,150). You pay for the depth you want.</p></div>
+      <div class="pillar reveal"><span class="glyph">🌺</span><h3>Your Choice</h3><p>Energized from {nrs(min(ENG.values()))}, fully activated, or set in a Panchadhatu locket. {LOCKET_LINE} You pay for the depth you want.</p></div>
     </div>
   </div>
 </section>
@@ -399,7 +406,7 @@ home += f"""
       <div class="reveal">
         <span class="eyebrow">Authenticity</span>
         <h2 class="mt1">A real bead should <em>prove itself.</em></h2>
-        <p class="lead mt1">Rudraksha is widely imitated. That is why activated and Gaurishankar beads carry a certificate, why we share close-up photographs of any bead on request, and why rare beads can come with an X-ray report.</p>
+        <p class="lead mt1">Rudraksha is widely imitated. That is why activated and Gaurishankar beads carry a certificate, why we share close-up photographs of any bead on request, and why an X-ray report is available on request for higher-value beads.</p>
         <p class="mt2"><a class="btn btn-fire" href="authenticity.html">How we verify a bead ✦</a></p>
       </div>
       <div class="photo reveal"><img src="assets/img/bead-7mukhi.jpg" alt="A real 7 Mukhi Rudraksha bead showing its natural furrows" width="900" height="900" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div>
@@ -425,6 +432,7 @@ home += f"""
       <div class="bundle-seq"><div class="node">३</div><span class="join">+</span><div class="node">६</div><span class="join">+</span><div class="node">७</div></div>
       <div class="flow">Purify → Command → Receive</div>
       <p style="font-size:.95rem;color:var(--ash-dim);margin-bottom:1.8rem">Activated bundles: 3 + 7 Mukhi — <b style="color:var(--gold)">{nrs(BUNDLE_ACT['3 + 7'])}</b> &nbsp;·&nbsp; 3 + 6 + 7 Complete Path — <b style="color:var(--gold)">{nrs(BUNDLE_ACT['3 + 6 + 7'])}</b></p>
+      <p style="font-size:.85rem;color:var(--ash-dim);margin:-1rem 0 1.8rem">Save {nrs(SAVE_37)} on 3 + 7 and {nrs(SAVE_367)} on 3 + 6 + 7, compared with buying the beads separately.</p>
       <a class="btn btn-fire" href="{wa('Namaste, I am interested in a Rudraksha bundle.')}">Enquire About Bundles</a>
     </div>
   </div>
@@ -464,6 +472,7 @@ shop += f"""
     <p class="lead reveal mt1">Genuine Nepal-sourced beads, energized and ready to wear, priced to be easy to begin with: <b>{nrs(min(ENG.values()))}</b> for the bead, <b>{nrs(min(ENG_LOCKET.values()))}</b> in a Panchadhatu Om locket.</p></div>
     <div class="beads">{bead_card(3, "eng")}{bead_card(6, "eng")}{bead_card(7, "eng")}
     </div>
+    <p class="disclaimer">{DISCLAIMER}</p>
   </div>
 </section>
 
@@ -475,7 +484,8 @@ shop += f"""
         <span class="eyebrow">The locket</span>
         <h2 class="mt1">Panchadhatu Om <em>locket pendant</em></h2>
         <p>A Panchadhatu Om locket that opens to hold your Rudraksha, so the bead sits close to you and stays protected. It makes the bead ready to wear and ready to gift.</p>
-        <p><b>Energized bead in the locket: {nrs(min(ENG_LOCKET.values()))}</b> (bead alone {nrs(min(ENG.values()))}). The activated price is the same for any size, because it pays for the activation. Activated beads are usually 20 mm+, which is too large for the locket, so for the locket we activate a smaller bead (under 20 mm) at the same {nrs(min(ACT.values()))}; the locket adds {nrs(ACT_LOCKET_ADD)}, so the bead in the locket is {nrs(min(ACT.values())+ACT_LOCKET_ADD)} in total.</p>
+        <p><b>{LOCKET_LINE}</b></p>
+        <p><b>Energized bead in the locket: {nrs(min(ENG_LOCKET.values()))}</b> (bead alone {nrs(min(ENG.values()))}). The activated price is the same for any size, because it pays for the activation. Activated beads are usually 20 mm+, which is too large for the locket, so for the locket we activate a smaller bead (under 20 mm) at the same {nrs(min(ACT.values()))}. With the locket that is <b>{nrs(min(ACT.values())+ACT_LOCKET_ADD)}</b> in total.</p>
         <div class="price-row mt1"><div class="price"><span>{nrs(LOCKET_ONLY)}</span><small>Locket only, without a bead</small></div>
           <a class="btn btn-fire" href="{wa('Namaste, I would like to order the Panchadhatu Om locket only (without a bead) — NRS %s.' % format(LOCKET_ONLY, ','))}">Order locket ✦</a></div>
       </div>
@@ -501,11 +511,13 @@ shop += f"""
     <p class="lead reveal mt1">The complete 54-day Vedic &amp; Tantric consecration: 2 lakh chants, havan and the Guru's blessing. It is priced higher because each bead takes the Guru's time and years of practice, and his dakshina is included.</p></div>
     <div class="beads">{bead_card(3)}{bead_card(6, featured=True)}{bead_card(7)}
     </div>
+    <p class="disclaimer">{DISCLAIMER}</p>
     <div class="bundle reveal mt3">
       <span class="eyebrow" style="justify-content:center">Activated Bundles</span>
       <h2 style="margin-top:.8rem">The Complete <em>Path</em></h2>
       <div class="bundle-seq"><div class="node">३</div><span class="join">+</span><div class="node">६</div><span class="join">+</span><div class="node">७</div></div>
       <p style="font-size:.95rem;color:var(--ash-dim);margin-bottom:1.8rem">3 + 7 Mukhi — <b style="color:var(--gold)">{nrs(BUNDLE_ACT['3 + 7'])}</b> &nbsp;·&nbsp; 3 + 6 + 7 — <b style="color:var(--gold)">{nrs(BUNDLE_ACT['3 + 6 + 7'])}</b></p>
+      <p style="font-size:.85rem;color:var(--ash-dim);margin:-1rem 0 1.8rem">Save {nrs(SAVE_37)} on 3 + 7 and {nrs(SAVE_367)} on 3 + 6 + 7, compared with buying the beads separately.</p>
       <a class="btn btn-fire" href="{wa('Namaste, I am interested in a Rudraksha bundle.')}">Enquire About Bundles</a>
     </div>
   </div>
@@ -535,7 +547,7 @@ shop += f"""
         <tr><td>Genuine Nepal-sourced bead</td><td>Yes</td><td>Yes</td></tr>
         <tr><td>54-day Vedic &amp; Tantric consecration</td><td>No</td><td>Yes</td></tr>
         <tr><td>2 lakh mantra chants + havan</td><td>No</td><td>Yes</td></tr>
-        <tr><td>Certificate matched to photographs</td><td>Photos on request</td><td>Yes</td></tr>
+        <tr><td>Certificate issued and signed by Rudrakhchya</td><td>Photos on request</td><td>Yes</td></tr>
         <tr><td>Guru's dakshina included</td><td>—</td><td>Yes</td></tr>
         <tr><td>Bead only / bead in Panchadhatu locket (bead included)</td><td>{nrs(min(ENG.values()))} / {nrs(min(ENG_LOCKET.values()))}</td><td>{nrs(min(ACT.values()))} / {nrs(min(ACT.values())+ACT_LOCKET_ADD)} (small bead for the locket)</td></tr>
       </tbody></table></div>
@@ -592,7 +604,7 @@ hist += f"""
 
 <section>
   <div class="wrap">
-    <div class="center"><span class="eyebrow reveal">In practice</span><h2 class="reveal">How it has been <em>used</em></h2></div>
+    <div class="center"><h2 class="reveal">How it has been <em>used</em></h2></div>
     <div class="cols-3 mt3">
       <div class="panel reveal"><h3>As a mala</h3><p>A traditional mala has 108 beads plus one extra, the guru or bindu bead, which marks the start and end of the count when chanting japa.</p></div>
       <div class="panel reveal"><h3>As a single bead</h3><p>A single bead, often a particular mukhi, is worn on a thread or chain, close to the body, in connection with its ruling deity and mantra.</p></div>
@@ -604,11 +616,10 @@ hist += f"""
 
 <section class="alt">
   <div class="wrap center">
-    <span class="eyebrow reveal">Continue</span>
     <h2 class="reveal">From story to <em>bead</em></h2>
-    <p class="lead reveal mt1">Read what each of our three mukhis is traditionally associated with, or see how we verify a bead.</p>
+    <p class="lead reveal mt1">Our guide to the 3, 6 and 7 Mukhi beads covers each one's traditional deity, planet and mantra, and how to wear it. You can also see how we verify a bead.</p>
     <div class="hero-ctas reveal mt2" style="justify-content:center">
-      <a class="btn btn-fire" href="learn.html">The Sacred Beads ✦</a>
+      <a class="btn btn-fire" href="learn.html">Learn about the beads ✦</a>
       <a class="btn btn-ghost" href="authenticity.html">Authenticity</a>
     </div>
   </div>
@@ -650,11 +661,11 @@ gs += f"""
 
 <section class="alt">
   <div class="wrap">
-    <div class="center"><span class="eyebrow reveal">Be careful</span><h2 class="reveal">How to check a <em>Gaurishankar</em></h2></div>
+    <div class="center"><h2 class="reveal">How to check a <em>Gaurishankar</em></h2></div>
     <div class="cols-3 mt3">
       <div class="panel reveal"><h3>Look at the joint</h3><ul><li>A natural joint is uneven and fibrous</li><li>Two separate beads glued together show a seam or filler</li><li>Ask for close-up photographs of the joint</li></ul></div>
-      <div class="panel reveal"><h3>Ask for an X-ray</h3><ul><li>It shows whether the beads are truly joined inside</li><li>Recommended for large and high-value beads</li><li>Available from us on request</li></ul></div>
-      <div class="panel reveal"><h3>Match the paper</h3><ul><li>The certificate lists size and weight</li><li>Photographs are of the exact bead</li><li>Measure it when it arrives</li></ul></div>
+      <div class="panel reveal"><h3>Ask for an X-ray</h3><ul><li>It helps verify whether the beads are truly joined inside</li><li>Worth considering for large and high-value beads</li><li>X-ray report available on request for higher-value beads</li></ul></div>
+      <div class="panel reveal"><h3>Match the paper</h3><ul><li>Every Gaurishankar bead comes with a certificate signed by Rudrakhchya</li><li>It lists the size and weight of that exact bead</li><li>Measure it when it arrives</li></ul></div>
     </div>
     <p class="center mt2 reveal"><a class="btn btn-ghost" href="authenticity.html">More on authenticity →</a></p>
     <p class="disclaimer">Benefits are traditional beliefs, not medical, legal or financial claims.</p>
@@ -694,7 +705,7 @@ story += f"""
     <div class="center"><span class="eyebrow reveal">The journey of a bead</span><h2 class="reveal">From Nepal to <em>your hands</em></h2></div>
     <div class="steps">
       <div class="rite reveal"><span class="step">१</span><h3>Sourcing</h3><p>Beads are selected in Nepal and examined for genuine mukhi formation. Activated beads are usually 20mm+; smaller ones are available for the locket.</p></div>
-      <div class="rite reveal"><span class="step">२</span><h3>Certificate</h3><p>Activated and Gaurishankar beads are documented on their own certificate with photographs, so you can match the bead to the paper.</p></div>
+      <div class="rite reveal"><span class="step">२</span><h3>Certificate</h3><p>Activated and Gaurishankar beads are documented on their own certificate, issued and signed by Rudrakhchya, so you can check the bead against the paper.</p></div>
       <div class="rite reveal"><span class="step">३</span><h3>Consecration</h3><p>Activated beads go through 54 days of ritual: 2 lakh chants, havan and Tantric invocation.</p></div>
       <div class="rite reveal"><span class="step">४</span><h3>Delivery</h3><p>Your bead is dispatched with care. Free within Nepal, and shipped worldwide at a cost we confirm in advance.</p></div>
     </div>
@@ -715,7 +726,7 @@ story += f"""
     <div class="cols-3 mt3">
       <div class="panel reveal"><h3>Honest about what it is</h3><p>We describe benefits as tradition teaches them. We do not promise results, and we do not offer a bead as a replacement for medical or financial advice.</p></div>
       <div class="panel reveal"><h3>You choose the depth</h3><p>Energized and activated beads are both genuine. The full consecration is offered, never forced.</p></div>
-      <div class="panel reveal"><h3>Proof you can hold</h3><p>A certificate for activated and Gaurishankar beads, photographs of any bead on request, and an X-ray report for rare beads.</p></div>
+      <div class="panel reveal"><h3>Proof you can hold</h3><p>A certificate for every activated and Gaurishankar bead, photographs of any bead on request, and an X-ray report available on request for higher-value beads.</p></div>
     </div>
   </div>
 </section>
@@ -726,7 +737,7 @@ pages["about.html"] = story
 
 # ================================================================ AUTHENTICITY
 auth = head("Rudraksha Authenticity & Certificates | Rudrakhchya",
-            "How we verify Rudraksha: certificates for activated and Gaurishankar beads, photographs, optional X-ray, and how to inspect a bead yourself.",
+            "How we verify Rudraksha: a signed certificate with every activated and Gaurishankar bead, photographs, X-ray report on request for higher-value beads, and how to inspect a bead yourself.",
             "authenticity.html")
 auth += page_hero("Authenticity", "A real bead should <em>prove itself</em>",
                   "Rudraksha is widely imitated and widely over-claimed. Here is exactly what you receive with a Rudrakhchya bead, and how to check any bead you are offered.")
@@ -736,12 +747,13 @@ auth += f"""
     <div class="cols-2">
       <div class="prose reveal" style="margin:0">
         <h2>The certificate</h2>
-        <p>Activated beads and Gaurishankar beads are sold with a certificate that describes <b>that specific bead</b>, not the product in general. For an energized bead you can ask us for close-up photographs or a video of the exact bead before you order. It records the things you can check with your own eyes and a ruler:</p>
-        <p>The bead's reference number, its mukhi count, its size and weight, and photographs of the bead matched to the paper. For activated beads, the consecration is recorded too.</p>
-        <p>The sample on the right shows the layout. It is an example of the fields, not a real record.</p>
+        <p>Every activated bead and every Gaurishankar bead comes with a certificate. Each certificate is issued and signed by Rudrakhchya, and it describes <b>that specific bead</b>, not the product in general.</p>
+        <p>It records what you can check with your own eyes and a ruler: the bead's reference number, its mukhi count, its size and weight, and photographs of that exact bead. For activated beads, the consecration is recorded too.</p>
+        <p>For an energized bead there is no certificate, but you can ask us for close-up photographs or a video of the exact bead before you order.</p>
+        <p>The card on the right is a <b>sample</b> that shows the layout. It is an example of the fields, not a real record.</p>
       </div>
       <div class="cert reveal">
-        <span class="tag-sample">Sample layout</span>
+        <span class="tag-sample">Sample only</span>
         <h3>CERTIFICATE OF AUTHENTICITY</h3>
         <dl>
           <dt>Bead reference</dt><dd>RK-0000</dd>
@@ -772,10 +784,10 @@ auth += f"""
 
 <section>
   <div class="wrap">
-    <div class="center"><span class="eyebrow reveal">Going further</span><h2 class="reveal">X-ray <em>and lab reports</em></h2></div>
+    <div class="center"><span class="eyebrow reveal">Going further</span><h2 class="reveal">X-ray <em>reports</em></h2></div>
     <div class="prose mt2">
-      <p class="reveal">An X-ray shows the internal chambers of a bead, which confirms the mukhi count inside and shows whether it has been carved, filled or glued. For a common bead that is usually not needed; for a rare or high-value bead it can matter a great deal.</p>
-      <p class="reveal">We provide X-ray observation reports for rare or high-value beads, and on request for others. Message us if you want one for the bead you are considering.</p>
+      <p class="reveal">An X-ray shows the internal chambers of a bead, which helps verify the mukhi count inside and whether it has been carved, filled or glued. For a common bead that is usually not needed; for a rare or high-value bead it can matter.</p>
+      <p class="reveal">X-ray report available on request for higher-value beads. Message us if you want one for the bead you are considering.</p>
     </div>
     <p class="center mt2 reveal"><a class="btn btn-fire" href="{wa('Namaste, I would like an X-ray report for a Rudraksha.')}">Ask about an X-ray report ✦</a></p>
   </div>
@@ -858,7 +870,7 @@ learn += f"""
 <section id="wear" class="alt">
   <div class="wrap">
     <div class="center"><span class="eyebrow reveal">How to wear</span><h2 class="reveal">Activation &amp; <em>wearing</em></h2>
-    <p class="lead reveal mt1">Activated beads arrive consecrated. These steps are for your own alignment with the bead.</p></div>
+    <p class="lead reveal mt1">Our activated beads are consecrated before they reach you, through 54 days and 2 lakh mantra chants, with havan and Vedic &amp; Tantric rites. These steps are for your own alignment with the bead.</p></div>
     <div class="steps">
       <div class="rite reveal"><span class="step">१</span><h3>Monday sunrise</h3><p>Monday is governed by Shiva, so it is the traditional day for first wearing.</p></div>
       <div class="rite reveal"><span class="step">२</span><h3>Cleanse</h3><p>Dip the bead in raw milk or clean water for a few minutes and wipe it gently with a clean cloth.</p></div>
@@ -891,7 +903,7 @@ learn += f"""
 </div>
 
 <section>
-  <div class="wrap"><p class="disclaimer">All benefits described are traditional beliefs and are offered for devotional and cultural interest. They are not medical, legal or financial claims.</p></div>
+  <div class="wrap"><p class="disclaimer">{DISCLAIMER}</p><p class="disclaimer" style="margin-top:.6rem">All benefits described are traditional beliefs and are offered for devotional and cultural interest. They are not medical, legal or financial claims.</p></div>
 </section>
 {cta_final("Ready to begin <em>your path?</em>", "Choose the bead that fits your need, or ask us which one is right for you.")}
 """
@@ -1007,7 +1019,7 @@ contact += f"""
       <div class="panel reveal"><h3>🪐 Choosing a bead</h3><p>Not sure which mukhi is right? Share your birth details and we will explain what tradition suggests.</p><p class="mt1"><a href="{wa('Namaste, please help me choose a Rudraksha.')}" style="color:var(--gold)">Ask on WhatsApp →</a></p></div>
       <div class="panel reveal"><h3>🌍 Shipping</h3><p>Message your country and we confirm the cost before you commit to anything.</p><p class="mt1"><a href="{wa('Namaste, what is the shipping cost to my country?')}" style="color:var(--gold)">Ask shipping →</a></p></div>
       <div class="panel reveal"><h3>🔱 The consecration</h3><p>Questions about the 54-day ritual or the Guru?</p><p class="mt1"><a href="about.html" style="color:var(--gold)">Read our story →</a></p></div>
-      <div class="panel reveal"><h3>📜 Authenticity</h3><p>Ask for photos, a video or an X-ray report for the bead you are considering.</p><p class="mt1"><a href="authenticity.html" style="color:var(--gold)">How we verify →</a></p></div>
+      <div class="panel reveal"><h3>📜 Authenticity</h3><p>Ask for photos or a video of the bead you are considering. X-ray report available on request for higher-value beads.</p><p class="mt1"><a href="authenticity.html" style="color:var(--gold)">How we verify →</a></p></div>
       <div class="panel reveal"><h3>📿 Wearing &amp; care</h3><p>How to wear your bead, which mantra, when to start.</p><p class="mt1"><a href="learn.html" style="color:var(--gold)">Read the guide →</a></p></div>
     </div>
   </div>
