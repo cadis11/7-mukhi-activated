@@ -122,21 +122,21 @@ BEADS = {
             desc="Brahma, Vishnu and Mahesh in one seed. In tradition, Agni's fire within the three faces is said to burn accumulated karma — the unseen weight that blocks progress despite sincere effort.",
             chips=["Deity · Trimurti", "Planet · Mangal", "Element · Fire"],
             fits=["Feel stuck despite sincere effort", "Carry guilt, grief or past karma", "Have Mangal dosh or a weak Mars in the chart"],
-            img='<img class="pack" style="background:#FAFAFA" src="assets/img/bead-3mukhi.jpg" alt="3 Mukhi Rudraksha bead" loading="lazy">',
+            img='<img class="pack" style="background:#FAFAFA" src="assets/img/bead-3mukhi.jpg" alt="3 Mukhi Rudraksha bead" loading="lazy" width="900" height="861">',
             legend_t="Ancient Legend · The Trinity's Tear",
             legend="A devotee prayed a thousand years asking which of the three gods was supreme. On the final day, all three appeared at once — and wept together, for they had never been asked to stand as one. Where their three tears fell upon the same earth, a Rudraksha tree grew, and every bead upon it bore three faces."),
     6: dict(num="६", name="6 Mukhi", sub="6 Mukhi · Kartikeya · Venus", title="The Commander's Focus",
             desc="Ruled by Kartikeya, the six-faced commander of the divine armies. Traditionally worn to build willpower, focus and confidence, with Shukra's grace associated with charm and harmony.",
             chips=["Deity · Kartikeya", "Planet · Shukra", "Element · Earth"],
             fits=["Seek focus and discipline in studies or career", "Face competition or scattered willpower", "Have Shukra afflictions or seek confidence"],
-            img='<img class="pack" style="background:#FFFFFF" src="assets/img/bead-6mukhi.jpg" alt="6 Mukhi Rudraksha bead" loading="lazy">',
+            img='<img class="pack" style="background:#FFFFFF" src="assets/img/bead-6mukhi.jpg" alt="6 Mukhi Rudraksha bead" loading="lazy" width="660" height="660">',
             legend_t="Ancient Legend · Six Mothers, One Son",
             legend="When Shiva's radiance fell into the reeds, six sparks became six infants, each cradled by one of the Krittika mothers. Parvati gathered them in one embrace — and they became a single child with six faces: Shanmukha, who would command the armies of the gods."),
     7: dict(num="७", name="7 Mukhi", sub="7 Mukhi · Mahalakshmi · Saturn", title="The Grace That Opens",
             desc="Ruled by Maa Mahalakshmi and governed by Shani. Seven faces are linked to the Saptamatrikas, the seven divine mothers, and the bead is traditionally worn for abundance and steadiness through Saturn's periods.",
             chips=["Deity · Mahalakshmi", "Planet · Shani", "Element · Earth"],
             fits=["Face financial hardship or blocked opportunities", "Are in Sade Sati or a Shani dasha", "Seek Mahalakshmi's grace and abundance"],
-            img='<img src="assets/img/bead-7mukhi.jpg" alt="7 Mukhi Rudraksha bead" loading="lazy">',
+            img='<img src="assets/img/bead-7mukhi.jpg" alt="7 Mukhi Rudraksha bead" loading="lazy" width="900" height="900">',
             legend_t="Ancient Legend · Mahalakshmi's Gift",
             legend="A ruined merchant wept by the Ganga. Mahalakshmi came as an old woman and placed a seven-faced bead in his palm: \"This is not wealth. This is the door through which wealth flows — but first, your heart must be worthy of it.\" On the seventh dawn his fortunes turned. He returned to thank her; only rippling water remained, and the soft scent of lotus."),
 }
@@ -144,9 +144,9 @@ BEADS = {
 
 def pendant_fig():
     if os.path.exists(PENDANT_IMG):
-        out = '<img src="%s" alt="Panchadhatu Om locket pendant that opens to hold a Rudraksha bead" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;object-position:50%% 50%%">' % PENDANT_IMG
+        out = '<img src="%s" alt="Panchadhatu Om locket pendant that opens to hold a Rudraksha bead" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;object-position:50%% 50%%" width="900" height="1125">' % PENDANT_IMG
         if os.path.exists("assets/img/pendant-cord.jpg"):
-            out += '<img src="assets/img/pendant-cord.jpg" alt="Panchadhatu Om locket on a red thread" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;object-position:50% 50%">'
+            out += '<img src="assets/img/pendant-cord.jpg" alt="Panchadhatu Om locket on a red thread" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;object-position:50% 50%" width="900" height="1125">'
         return '<figure class="photo" style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;background:none;border:0;padding:0">%s</figure>' % out
     return ""
 
@@ -492,7 +492,7 @@ shop += f"""
     </div>
   
     <div class="cols-2 reveal" style="margin-top:3.5rem;align-items:center">
-      <figure class="photo" style="max-width:300px;margin:0 auto"><img src="assets/img/locket-step3.jpg" alt="Step 3: wear the Rudraksha locket every day, on a cord or a chain" loading="lazy"></figure>
+      <figure class="photo" style="max-width:300px;margin:0 auto"><img src="assets/img/locket-step3.jpg" alt="Step 3: wear the Rudraksha locket every day, on a cord or a chain" loading="lazy" width="720" height="1280"></figure>
       <div class="prose" style="margin:0 auto">
         <span class="eyebrow">How it works</span>
         <h3 class="mt1" style="font-size:1.7rem">Three easy steps</h3>
